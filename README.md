@@ -27,6 +27,10 @@ This project is part of my learning journey in full-stack web development. It is
 - Restrict listing modifications to the listing owner.
 - Restrict review deletion to the review author.
 - Redirect users to their originally requested page after successful login.
+- Upload and store listing images using Cloudinary.
+- Handle image uploads using Multer and Cloudinary storage.
+- Organize application logic using MVC architecture with separate routes and controllers.
+- Provide an interactive star-rating interface for reviews.
 
 ## Tech Stack
 
@@ -39,6 +43,8 @@ This project is part of my learning journey in full-stack web development. It is
 **Authentication and Sessions:** Passport, Passport Local, Passport Local Mongoose, Express Session, Connect Flash
 
 **Other tools:** Joi, Method-Override, EJS-Mate, Font Awesome
+
+**Image Upload and Storage:** Multer, Cloudinary
 
 ## Getting Started
 
@@ -103,6 +109,11 @@ wanderlust/
 ├── package.json
 ├── package-lock.json
 └── schema.js
+├── cloudConfig.js
+├── controllers/
+│   ├── listings.js
+│   ├── reviews.js
+│   └── users.js
 ```
 
 ## How It Works
