@@ -31,6 +31,11 @@ This project is part of my learning journey in full-stack web development. It is
 - Handle image uploads using Multer and Cloudinary storage.
 - Organize application logic using MVC architecture with separate routes and controllers.
 - Provide an interactive star-rating interface for reviews.
+- Store user sessions in MongoDB using Connect-Mongo.
+- Integrate Mapbox Geocoding API to convert listing locations into geographic coordinates.
+- Display interactive maps with location markers on listing detail pages.
+- Preview existing listing images before uploading replacements.
+- Display listing categories and provide a tax-display toggle.
 
 ## Tech Stack
 
@@ -45,6 +50,10 @@ This project is part of my learning journey in full-stack web development. It is
 **Other tools:** Joi, Method-Override, EJS-Mate, Font Awesome
 
 **Image Upload and Storage:** Multer, Cloudinary
+
+**Maps and Geolocation:** Mapbox SDK, Mapbox GL JS
+
+**Session Storage:** Connect-Mongo
 
 ## Getting Started
 
@@ -77,13 +86,23 @@ Install the following before running the application:
 
 4. Make sure your local MongoDB server is running.
 
-5. Start the application:
+5. Create a `.env` file in the project root directory.
+
+6. Configure the following environment variables:
+   ATLASDB_URL=your_mongodb_connection_string
+   SECRET=your_session_secret
+   CLOUD_NAME=your_cloudinary_cloud_name
+   CLOUD_API_KEY=your_cloudinary_api_key
+   CLOUD_API_SECRET=your_cloudinary_api_secret
+   MAP_TOKEN=your_mapbox_access_token
+
+7. Start the application:
 
    ```bash
    npm start
    ```
 
-6. Open your browser and visit:
+8. Open your browser and visit:
 
    ```text
    http://localhost:8080
@@ -93,27 +112,28 @@ Install the following before running the application:
 
 ```text
 wanderlust/
+├── controllers/
 ├── init/
 ├── models/
 ├── public/
 │   ├── css/
 │   └── js/
+│       ├── map.js
+│       └── script.js
 ├── routes/
 ├── utils/
 ├── views/
 │   ├── includes/
 │   ├── layouts/
-│   └── listings/
-├── .gitignore
+│   ├── listings/
+│   └── users/
+├── cloudConfig.js
+├── middleware.js
 ├── app.js
+├── schema.js
 ├── package.json
 ├── package-lock.json
-└── schema.js
-├── cloudConfig.js
-├── controllers/
-│   ├── listings.js
-│   ├── reviews.js
-│   └── users.js
+└── .gitignore
 ```
 
 ## How It Works
