@@ -1,30 +1,67 @@
 require("dotenv").config();
+const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
+const geocodingClient = mbxGeocoding({
+  accessToken: process.env.MAP_TOKEN,
+});
 const mongoose = require("mongoose");
 const Listing = require("../models/listing.js");
+const User = require("../models/user.js");
 const initData = require("./data.js");
 
 const MONGO_URL = process.env.ATLASDB_URL;
-
-main()
-  .then(() => {
-    console.log("connected to DB");
-  })
-  .catch((err) => {
-    console.log("err");
-  });
 
 async function main() {
   await mongoose.connect(MONGO_URL);
 }
 
 const initDB = async () => {
-  await Listing.deleteMany({});
-  initData.data = initData.data.map((obj) => ({
-    ...obj,
-    owner: "6ae06305291f1a9bcc6f921b",
+  await main();
+  const user = await User.findOne({ username: process.env.WANDERLUST_USER });
+  if (!user) {
+    throw new Error("User not found. Check your username.");
+  }
+  const sampleTitles = initData.data.map((listing) => listing.title);
+
+  const existingListings = await Listing.find({
+    title: { $in: sampleTitles }
+  }).select("title");
+
+  if (existingListings.length > 0) {
+    throw new Error("Some sample listings already exist. Seeding stopped.");
+  }
+
+  console.log(user._id);
+  initData.data = await Promise.all(initData.data.map(async (obj) => {
+    const response = await geocodingClient
+      .forwardGeocode({
+        query: `${obj.location}, ${obj.country}`,
+        limit: 1,
+      })
+      .send();
+
+    const features = response.body.features;
+
+    if (!features || features.length === 0) {
+      throw new Error(`Location not found: ${obj.location}, ${obj.country}`);
+    }
+    return {
+      ...obj,
+      owner: user._id,
+      geometry: features[0].geometry,
+    };
   }));
+
   await Listing.insertMany(initData.data);
   console.log("data was initialized");
 };
 
-initDB();
+initDB()
+  .then(() => {
+    console.log("Seeding completed successfully.");
+  })
+  .catch((err) => {
+    console.error("Seeding failed:", err);
+  })
+  .finally(() => {
+    mongoose.connection.close();
+  });

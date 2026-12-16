@@ -1,41 +1,32 @@
 # WanderLust
 
-WanderLust is a web application for browsing and managing accommodation listings. It allows users to explore properties, view listing details, create and edit listings, and add reviews.
+WanderLust is a full-stack accommodation listing web application where users can explore properties, create and manage listings, and share reviews.
 
-This project is part of my learning journey in full-stack web development. It is built with Node.js, Express.js, MongoDB, and EJS, and is currently under development.
+Built using Node.js, Express.js, MongoDB, and EJS, the application includes user authentication, image uploads, reviews, and interactive maps.
+
+## Live Demo
+
+**Website:** https://wanderlust-web-lej2.onrender.com
 
 ## Features
 
-- View all available listings.
-- View individual listing details.
-- Create new listings.
-- Edit and delete existing listings.
-- Add reviews with ratings and comments.
-- Delete reviews.
-- Validate listing and review data using Joi.
-- Render dynamic pages with EJS templates.
-- Responsive layouts using Bootstrap.
-- Display success and error notifications using session-based flash messages.
-- Use Express sessions to manage temporary messages between requests.
-- Show dismissible Bootstrap alerts for user feedback.
-- Redirect users with appropriate notifications when a listing is not found.
-- User registration and login using Passport Local.
-- Password hashing and authentication using Passport Local Mongoose.
-- Session-based authentication to maintain login state across requests.
-- Logout functionality and login-aware navigation.
-- Protect listing creation, editing, and deletion routes from unauthenticated users.
-- Restrict listing modifications to the listing owner.
-- Restrict review deletion to the review author.
+- Browse all available accommodation listings and view individual listing details.
+- Create, edit, and delete listings with owner-based authorization.
+- Upload and manage listing images using Multer and Cloudinary.
+- Preview existing images before uploading replacements.
+- Add reviews with ratings and comments, and delete reviews with author-based authorization.
+- User registration, login, and logout using Passport Local and Passport Local Mongoose.
+- Secure password handling and session-based authentication.
 - Redirect users to their originally requested page after successful login.
-- Upload and store listing images using Cloudinary.
-- Handle image uploads using Multer and Cloudinary storage.
-- Organize application logic using MVC architecture with separate routes and controllers.
-- Provide an interactive star-rating interface for reviews.
+- Validate listing and review data using Joi.
+- Display success and error notifications using session-based flash messages.
 - Store user sessions in MongoDB using Connect-Mongo.
 - Integrate Mapbox Geocoding API to convert listing locations into geographic coordinates.
 - Display interactive maps with location markers on listing detail pages.
-- Preview existing listing images before uploading replacements.
+- Provide an interactive star-rating interface for reviews.
 - Display listing categories and provide a tax-display toggle.
+- Build dynamic pages using EJS templates and responsive layouts with Bootstrap.
+- Organize application logic using MVC architecture with separate routes and controllers.
 
 ## Tech Stack
 
@@ -45,24 +36,28 @@ This project is part of my learning journey in full-stack web development. It is
 
 **Frontend:** EJS, HTML, CSS, JavaScript, Bootstrap
 
-**Authentication and Sessions:** Passport, Passport Local, Passport Local Mongoose, Express Session, Connect Flash
+**Authentication:** Passport, Passport Local, Passport Local Mongoose
 
-**Other tools:** Joi, Method-Override, EJS-Mate, Font Awesome
+**Session Management:** Express Session, Connect-Flash, Connect-Mongo
 
 **Image Upload and Storage:** Multer, Cloudinary
 
 **Maps and Geolocation:** Mapbox SDK, Mapbox GL JS
 
-**Session Storage:** Connect-Mongo
+**Validation and Utilities:** Joi, Method-Override, EJS-Mate, Font Awesome
+
+**Deployment:** Render
 
 ## Getting Started
 
 ### Prerequisites
 
-Install the following before running the application:
+Make sure you have the following:
 
 - Node.js and npm
-- MongoDB Community Server
+- A MongoDB Atlas account
+- A Cloudinary account
+- A Mapbox access token
 
 ### Installation
 
@@ -84,17 +79,20 @@ Install the following before running the application:
    npm install
    ```
 
-4. Make sure your local MongoDB server is running.
+4. Create a `.env` file in the project root directory.
 
-5. Create a `.env` file in the project root directory.
+5. Add the following environment variables to your `.env` file:
 
-6. Configure the following environment variables:
+   ```env
    ATLASDB_URL=your_mongodb_connection_string
    SECRET=your_session_secret
    CLOUD_NAME=your_cloudinary_cloud_name
    CLOUD_API_KEY=your_cloudinary_api_key
    CLOUD_API_SECRET=your_cloudinary_api_secret
    MAP_TOKEN=your_mapbox_access_token
+   ```
+
+6. Replace the placeholder values with your own credentials.
 
 7. Start the application:
 
@@ -113,7 +111,12 @@ Install the following before running the application:
 ```text
 wanderlust/
 ├── controllers/
+│   ├── listings.js
+│   ├── reviews.js
+│   └── users.js
 ├── init/
+│   ├── data.js
+│   └── index.js
 ├── models/
 ├── public/
 │   ├── css/
@@ -136,23 +139,20 @@ wanderlust/
 └── .gitignore
 ```
 
-## How It Works
+## Screenshots
 
-The application uses Express.js to handle requests and Mongoose to interact with MongoDB. EJS templates render dynamic pages using listing and review data stored in the database.
+### Homepage
 
-Listings and reviews have separate database models, and Joi is used to validate incoming data.
+![Homepage](screenshots/homepage.png)
 
-## Current Status
+### Listing Details
 
-The project is under development. Core listing and review operations are implemented, and further improvements are planned.
+![Listing Details](screenshots/listing-details.png)
 
-## Planned Improvements
+### Login
 
-- Improved form validation and error handling.
-- Environment-based configuration for the database connection.
-- Deployment to a hosting platform.
-- Automated testing.
+![Login](screenshots/login.png)
 
-## License
+### Create Listing
 
-No license has been added yet.
+![Create Listing](screenshots/create-listing.png)
