@@ -151,7 +151,7 @@ wanderlust/
 
 ### Login
 
-![Login](screenshots/login.png)
+![Login](screenshots/signup.png)
 
 ### Create Listing
 
