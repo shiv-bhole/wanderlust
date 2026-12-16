@@ -149,9 +149,9 @@ wanderlust/
 
 ![Listing Details](screenshots/listing-details.png)
 
-### Login
+### Signup
 
-![Login](screenshots/signup.png)
+![Signup](screenshots/signup.png)
 
 ### Create Listing
 
