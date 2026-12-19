@@ -14,6 +14,7 @@
             />
             <div class="valid-feedback">title looks good!</div>
         </div>
+
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
             <textarea 
@@ -26,8 +27,15 @@
         </div>
 
         <div class="mb-3">
-            <label for="image" class="form-label">Upload Listing Image</label>
-            <input name="listing[image]" type="file" class="form-control">
+            <label for="image" class="form-label">
+                Upload Listing Image (Optional)
+            </label>
+            <input 
+                name="listing[image]" 
+                type="file" 
+                accept="image/*"
+                class="form-control"
+            >
         </div>
 
         <div class="row">
