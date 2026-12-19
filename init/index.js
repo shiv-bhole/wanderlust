@@ -1,3 +1,5 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 require("dotenv").config();
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const geocodingClient = mbxGeocoding({
@@ -12,6 +14,7 @@ const MONGO_URL = process.env.ATLASDB_URL;
 
 async function main() {
   await mongoose.connect(MONGO_URL);
+  console.log("Connected to MongoDB Atlas");
 }
 
 const initDB = async () => {
@@ -62,6 +65,7 @@ initDB()
   .catch((err) => {
     console.error("Seeding failed:", err);
   })
-  .finally(() => {
-    mongoose.connection.close();
+  .finally(async () => {
+    await mongoose.connection.close();
+    console.log("MongoDB connection closed.");
   });
